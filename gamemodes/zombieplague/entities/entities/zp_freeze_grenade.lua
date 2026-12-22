@@ -51,13 +51,14 @@ function ENT:Explode()
 	for _, ply_other in player.Iterator() do
 		-- print(ply_other ~= ply, ply_other:Team() ~= ply:Team())
 		if ply_other ~= ply and ply_other:Team() ~= ply:Team() and ply_other:GetPos():Distance(self:GetPos()) < self.Radius and self:Visible(ply_other) then
-			FREZEE_SPICOK[ply_other:EntIndex()] = CurTime()+self.Duration
+			local time_dur = CurTime()+self.Duration
+			FREZEE_SPICOK[ply_other:EntIndex()] = time_dur
 			if ply_other:IsOnFire() then
 				ply_other:Extinguish()
 			end
 			timer.Simple(0.1, function ()
 				net.Start("zp_effect_freezed_msg")
-				net.WriteFloat(CurTime()+self.Duration)
+				net.WriteFloat(time_dur)
 				net.Send(ply_other)
 			end)
 			local data = EffectData()
