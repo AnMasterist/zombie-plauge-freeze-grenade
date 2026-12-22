@@ -57,7 +57,7 @@ function ENT:Explode()
 			end
 			timer.Simple(0.1, function ()
 				net.Start("zp_effect_freezed_msg")
-				net.WriteFloat(FREZEE_SPICOK[ply_other:EntIndex()])
+				net.WriteFloat(CurTime()+self.Duration)
 				net.Send(ply_other)
 			end)
 			local data = EffectData()
