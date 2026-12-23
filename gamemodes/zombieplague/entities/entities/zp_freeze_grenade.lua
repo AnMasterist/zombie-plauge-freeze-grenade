@@ -50,7 +50,7 @@ function ENT:Explode()
 	util.Effect("zp_freeze_wave", wave_eff)
 	for _, ply_other in player.Iterator() do
 		-- print(ply_other ~= ply, ply_other:Team() ~= ply:Team())
-		if ply_other ~= ply and ply_other:Team() ~= ply:Team() and ply_other:GetPos():Distance(self:GetPos()) < self.Radius and self:Visible(ply_other) then
+		if ply_other ~= ply and ply_other:IsAlive() and ply_other:Team() ~= ply:Team() and ply_other:GetPos():Distance(self:GetPos()) < self.Radius and self:Visible(ply_other) then
 			local time_dur = CurTime()+self.Duration
 			FREZEE_SPICOK[ply_other:EntIndex()] = time_dur
 			if ply_other:IsOnFire() then
